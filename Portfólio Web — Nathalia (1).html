@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nathalia — Portfólio</title>
+  <style>
+    :root {
+      --bg-main: #160b24;
+      --bg-surface: #221236;
+      --bg-surface-hover: #2d1847;
+      --border: #4c2a70;
+      --accent: #c084fc;
+      --accent-soft: #e9d5ff;
+      --text-primary: #ffffff;
+      --text-secondary: #e2d9f3;
+      --text-muted: #c4b5fd;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(22, 11, 36, 0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      list-style: none;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .a11y-controls {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .a11y-btn {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .a11y-btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--accent);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    section {
+      margin-bottom: 4rem;
+    }
+
+    .hero {
+      padding: 2rem 0 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero-lead {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 68ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-block;
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #160b24;
+      border: 2px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-soft);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 2px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background-color: var(--bg-surface);
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.65rem;
+      color: var(--accent-soft);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .card-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    /* Manifesto Highlight */
+    .manifesto-box {
+      background-color: var(--bg-surface);
+      border-left: 5px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 12px 12px 0;
+      padding: 2rem;
+    }
+
+    .manifesto-quote {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--accent-soft);
+      margin: 1rem 0 1.25rem;
+    }
+
+    .manifesto-extra {
+      display: none;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .manifesto-extra.open {
+      display: block;
+    }
+
+    /* Accordion for Topics */
+    .topic-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.85rem;
+      overflow: hidden;
+    }
+
+    .topic-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      text-align: left;
+      padding: 1.15rem 1.35rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topic-trigger:hover {
+      background-color: var(--bg-surface-hover);
+    }
+
+    .topic-panel {
+      display: none;
+      padding: 0 1.35rem 1.25rem;
+      color: var(--text-secondary);
+    }
+
+    .topic-panel.open {
+      display: block;
+    }
+
+    /* Contact */
+    .contact-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#inicio" class="brand">Nathalia</a>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#trajetoria">Trajetória</a></li>
+          <li><a href="#manifesto">Manifesto</a></li>
+          <li><a href="#temas">Palestras</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <div class="a11y-controls" role="group" aria-label="Ajustar tamanho do texto">
+        <button class="a11y-btn" id="font-dec" aria-label="Diminuir fonte">A-</button>
+        <button class="a11y-btn" id="font-reset" aria-label="Tamanho padrão da fonte">A</button>
+        <button class="a11y-btn" id="font-inc" aria-label="Aumentar fonte">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <p class="kicker">Psicologia (UFRJ) · Liderança · Acessibilidade</p>
+      <h1>Inclusão real começa além da porta de entrada.</h1>
+      <p class="hero-lead">
+        Sou Nathalia, estudante de Psicologia na UFRJ, pessoa com baixa visão, presidente da Insight Consultoria e Embaixadora Estudantil Google 2026. Construo espaços de diálogo sobre acessibilidade, permanência e autonomia em escolas, universidades e empresas.
+      </p>
+      <div class="cta-row">
+        <a href="#manifesto" class="btn-primary">Conhecer o Manifesto</a>
+        <a href="#contato" class="btn-secondary">Entrar em Contato</a>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <h2>Sobre mim</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+        Minha atuação nasce da união entre a Psicologia, a gestão universitária e a minha própria vivência como pessoa com deficiência visual. Acredito que deficiência e capacidade não são conceitos opostos — o que limita pessoas, na maioria das vezes, são ambientes despreparados.
+      </p>
+      <p style="color: var(--text-secondary);">
+        Guia-me o princípio <strong>&#34;Nada sobre nós, sem nós&#34;</strong>: falo com propriedade sobre a minha experiência com a deficiência visual e, ao mesmo tempo, construo conhecimento de forma coletiva, abrindo espaço de escuta para pessoas com diferentes deficiências contarem suas próprias histórias.
+      </p>
+    </section>
+
+    <section id="trajetoria">
+      <h2>Liderança e Trajetória</h2>
+      <div class="card-grid">
+        <article class="card">
+          <p class="card-meta">Liderança · Atual</p>
+          <h3>Presidente — Insight Consultoria</h3>
+          <p>Empresa Júnior de Psicologia da UFRJ. Atuação na condução estratégica, gestão de pessoas e projetos organizacionais.</p>
+        </article>
+
+        <article class="card">
+          <p class="card-meta">Comunidade &amp; Tecnologia · 2026</p>
+          <h3>Embaixadora Estudantil Google</h3>
+          <p>Participação ativa na comunidade universitária do Google, com foco em inovação, eventos, networking e uso prático de tecnologia e IA.</p>
+        </article>
+
+        <article class="card">
+          <p class="card-meta">Eventos · Abril e Agosto de 2026</p>
+          <h3>Conferência de Carreira Na Prática</h3>
+          <p>Participação nas duas edições de 2026, com foco em desenvolvimento profissional, estágios, programas trainee e mercado de trabalho.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="manifesto">
+      <h2>Manifesto Autoral</h2>
+      <div class="manifesto-box">
+        <p class="card-meta">Além da Porta de Entrada</p>
+        <p style="color: var(--text-secondary);">
+          Um manifesto pessoal por inclusão, acessibilidade e desenvolvimento educacional e profissional de pessoas com deficiência.
+        </p>
+        <p class="manifesto-quote">
+          &#34;A inclusão não termina quando a pessoa é matriculada ou contratada. Talvez seja justamente aí que ela comece.&#34;
+        </p>
+        <button class="btn-secondary" id="toggle-manifesto" aria-expanded="false">
+          Ler resumo da tese
+        </button>
+        <div class="manifesto-extra" id="manifesto-extra">
+          <p style="margin-bottom: 0.75rem;">
+            O manifesto parte de vivências concretas — desde a alfabetização na escola até o primeiro emprego — para mostrar como a falta de preparo dos ambientes cria barreiras desnecessárias.
+          </p>
+          <p>
+            Mais do que campanhas pontuais ou ações de vitrine, o texto defende escuta contínua, respeito às individualidades e a construção de culturas verdadeiramente inclusivas quando ninguém está olhando.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="temas">
+      <h2>Temas para Palestras, Rodas de Conversa e Consultoria</h2>
+      <div class="topic-item">
+        <button class="topic-trigger" aria-expanded="false">
+          <span>1. Além da Porta de Entrada: permanência e pertencimento</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="topic-panel">
+          <p>Por que matricular na escola/universidade ou contratar pela lei de cotas é apenas o primeiro passo — e o que instituições precisam transformar no dia a dia para garantir desenvolvimento real.</p>
+        </div>
+      </div>
+
+      <div class="topic-item">
+        <button class="topic-trigger" aria-expanded="false">
+          <span>2. Deficiência visual, acessibilidade e autonomia</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="topic-panel">
+          <p>Um olhar prático e sem tabus sobre as barreiras enfrentadas por pessoas com baixa visão e cegueira nos estudos e no trabalho, e como a tecnologia e a cultura podem ampliar a autonomia.</p>
+        </div>
+      </div>
+
+      <div class="topic-item">
+        <button class="topic-trigger" aria-expanded="false">
+          <span>3. Nada Sobre Nós, Sem Nós: escuta ativa contra a inclusão de vitrine</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="topic-panel">
+          <p>Como fugir de ações superficiais e construir processos acessíveis ouvindo quem vive a deficiência na prática, respeitando a pluralidade de experiências.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="contact-box">
+        <h2 style="border: none; margin-bottom: 0.5rem;">Vamos conversar?</h2>
+        <p style="color: var(--text-secondary);">
+          Aberta a conexões, convites para rodas de conversa, palestras e trocas sobre acessibilidade e inclusão.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:nathgaby20@gmail.com" class="btn-primary">nathgaby20@gmail.com</a>
+          <a href="https://www.linkedin.com/in/nathalia-gabrielle-nascimento-de-sousa-310aa6204" target="_blank" rel="noopener" class="btn-secondary">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Nathalia · Portfólio Pessoal · Identidade Visual Acessível</p>
+  </footer>
+
+  <script>
+    // Accessibility font size controls
+    let scale = 1;
+    const root = document.documentElement;
+    document.getElementById("font-inc").addEventListener("click", () => {
+      scale = Math.min(1.3, +(scale + 0.1).toFixed(1));
+      root.style.setProperty("--font-scale", scale);
+    });
+    document.getElementById("font-dec").addEventListener("click", () => {
+      scale = Math.max(0.9, +(scale - 0.1).toFixed(1));
+      root.style.setProperty("--font-scale", scale);
+    });
+    document.getElementById("font-reset").addEventListener("click", () => {
+      scale = 1;
+      root.style.setProperty("--font-scale", scale);
+    });
+
+    // Manifesto toggle
+    const toggleBtn = document.getElementById("toggle-manifesto");
+    const extra = document.getElementById("manifesto-extra");
+    toggleBtn.addEventListener("click", () => {
+      const isOpen = extra.classList.toggle("open");
+      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+      toggleBtn.textContent = isOpen ? "Ocultar resumo" : "Ler resumo da tese";
+    });
+
+    // Accordion for topics
+    document.querySelectorAll(".topic-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const panel = btn.nextElementSibling;
+        const isOpen = panel.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+        btn.querySelector("span[aria-hidden]").textContent = isOpen ? "−" : "+";
+      });
+    });
+  </script>
+</body>
+</html>
