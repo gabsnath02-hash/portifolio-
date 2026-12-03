@@ -9,12 +9,12 @@
       --bg-main: #160b24;
       --bg-surface: #221236;
       --bg-surface-hover: #2d1847;
-      --border: #4c2a70;
+      --border: #5b3585;
       --accent: #c084fc;
       --accent-soft: #e9d5ff;
       --text-primary: #ffffff;
-      --text-secondary: #e2d9f3;
-      --text-muted: #c4b5fd;
+      --text-secondary: #ede6f7;
+      --text-muted: #d4c6fa;
       --font-scale: 1;
     }
 
@@ -34,6 +34,42 @@
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.65;
+      overflow-wrap: break-word;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Skip Link para teclado e leitores de tela */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background-color: var(--accent);
+      color: #160b24;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0 0 8px 8px;
+      font-weight: 700;
+      z-index: 200;
+      transition: top 0.2s;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* Classe visualmente oculta apenas para leitores de tela */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     a {
@@ -42,8 +78,9 @@
     }
 
     a:focus-visible,
-    button:focus-visible {
-      outline: 3px solid var(--accent);
+    button:focus-visible,
+    [tabindex="-1"]:focus {
+      outline: 3px solid var(--accent-soft);
       outline-offset: 3px;
     }
 
@@ -52,7 +89,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background-color: rgba(22, 11, 36, 0.94);
+      background-color: rgba(22, 11, 36, 0.96);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(8px);
     }
@@ -79,13 +116,18 @@
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.25rem;
+      gap: 1.15rem;
       list-style: none;
       font-size: 0.95rem;
     }
 
+    .nav-links a {
+      padding: 0.25rem 0.15rem;
+    }
+
     .nav-links a:hover {
       color: var(--accent);
+      text-decoration: underline;
     }
 
     .a11y-controls {
@@ -98,9 +140,11 @@
       color: var(--text-primary);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 0.35rem 0.65rem;
-      font-size: 0.85rem;
-      font-weight: 600;
+      padding: 0.4rem 0.7rem;
+      min-width: 2.4rem;
+      min-height: 2.4rem;
+      font-size: 0.9rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -113,11 +157,12 @@
     main {
       max-width: 960px;
       margin: 0 auto;
-      padding: 3rem 1.5rem 4rem;
+      padding: 2.5rem 1.5rem 4rem;
     }
 
     section {
       margin-bottom: 4rem;
+      scroll-margin-top: 5.5rem;
     }
 
     .hero {
@@ -136,13 +181,13 @@
 
     h1 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-size: clamp(2rem, 5vw, 3rem);
       line-height: 1.15;
       margin-bottom: 1rem;
     }
 
     .hero-lead {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--text-secondary);
       max-width: 68ch;
       margin-bottom: 1.75rem;
@@ -156,8 +201,11 @@
 
     .btn-primary,
     .btn-secondary {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       padding: 0.75rem 1.4rem;
+      min-height: 2.75rem;
       border-radius: 8px;
       font-weight: 700;
       font-size: 0.95rem;
@@ -196,9 +244,18 @@
       border-bottom: 1px solid var(--border);
     }
 
+    .body-text {
+      color: var(--text-secondary);
+      max-width: 72ch;
+    }
+
+    .body-text + .body-text {
+      margin-top: 1rem;
+    }
+
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
       gap: 1.25rem;
     }
 
@@ -211,7 +268,7 @@
 
     .card-meta {
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -245,19 +302,130 @@
       font-style: italic;
       font-size: 1.2rem;
       color: var(--accent-soft);
-      margin: 1rem 0 1.25rem;
+      margin: 1rem 0 1.5rem;
+      max-width: 65ch;
     }
 
     .manifesto-extra {
       display: none;
-      margin-top: 1.25rem;
+      margin-top: 1.5rem;
       padding-top: 1.25rem;
       border-top: 1px solid var(--border);
       color: var(--text-secondary);
+      max-width: 68ch;
     }
 
     .manifesto-extra.open {
       display: block;
+    }
+
+    /* Modal do Manifesto Completo */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(10, 4, 18, 0.88);
+      padding: 1.25rem;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: var(--bg-main);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      max-width: 780px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.6rem;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .modal-subtitle {
+      color: var(--accent-soft);
+      font-size: 0.98rem;
+      margin-top: 0.35rem;
+    }
+
+    .modal-close {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      border-color: var(--accent);
+      background: var(--bg-surface-hover);
+    }
+
+    .manifesto-article {
+      max-width: 65ch;
+      color: var(--text-secondary);
+    }
+
+    .manifesto-article h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      color: var(--accent-soft);
+      margin: 2rem 0 0.75rem;
+    }
+
+    .manifesto-article h3:first-child {
+      margin-top: 0;
+    }
+
+    .manifesto-article p {
+      margin-bottom: 1rem;
+    }
+
+    .manifesto-article blockquote {
+      border-left: 4px solid var(--accent);
+      background-color: var(--bg-surface);
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: var(--text-primary);
+    }
+
+    .manifesto-closing {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      color: var(--accent-soft);
+      text-align: center;
     }
 
     /* Accordion for Topics */
@@ -282,6 +450,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
     }
 
     .topic-trigger:hover {
@@ -322,9 +491,28 @@
       color: var(--text-muted);
       font-size: 0.9rem;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      * {
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .manifesto-box,
+      .modal-dialog {
+        padding: 1.35rem;
+      }
+    }
   </style>
 </head>
 <body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+  <div id="a11y-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
   <header>
     <div class="nav-container">
       <a href="#inicio" class="brand">Nathalia</a>
@@ -338,14 +526,14 @@
         </ul>
       </nav>
       <div class="a11y-controls" role="group" aria-label="Ajustar tamanho do texto">
-        <button class="a11y-btn" id="font-dec" aria-label="Diminuir fonte">A-</button>
-        <button class="a11y-btn" id="font-reset" aria-label="Tamanho padrão da fonte">A</button>
-        <button class="a11y-btn" id="font-inc" aria-label="Aumentar fonte">A+</button>
+        <button type="button" class="a11y-btn" id="font-dec" aria-label="Diminuir tamanho da fonte">A-</button>
+        <button type="button" class="a11y-btn" id="font-reset" aria-label="Restaurar tamanho padrão da fonte">A</button>
+        <button type="button" class="a11y-btn" id="font-inc" aria-label="Aumentar tamanho da fonte">A+</button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="conteudo-principal" tabindex="-1">
     <section id="inicio" class="hero">
       <p class="kicker">Psicologia (UFRJ) · Liderança · Acessibilidade</p>
       <h1>Inclusão real começa além da porta de entrada.</h1>
@@ -358,18 +546,18 @@
       </div>
     </section>
 
-    <section id="sobre">
-      <h2>Sobre mim</h2>
-      <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+    <section id="sobre" aria-labelledby="titulo-sobre">
+      <h2 id="titulo-sobre">Sobre mim</h2>
+      <p class="body-text">
         Minha atuação nasce da união entre a Psicologia, a gestão universitária e a minha própria vivência como pessoa com deficiência visual. Acredito que deficiência e capacidade não são conceitos opostos — o que limita pessoas, na maioria das vezes, são ambientes despreparados.
       </p>
-      <p style="color: var(--text-secondary);">
-        Guia-me o princípio <strong>&#34;Nada sobre nós, sem nós&#34;</strong>: falo com propriedade sobre a minha experiência com a deficiência visual e, ao mesmo tempo, construo conhecimento de forma coletiva, abrindo espaço de escuta para pessoas com diferentes deficiências contarem suas próprias histórias.
+      <p class="body-text">
+        Guia-me o princípio <strong>"Nada sobre nós, sem nós"</strong>: falo com propriedade sobre a minha experiência com a deficiência visual e, ao mesmo tempo, construo conhecimento de forma coletiva, abrindo espaço de escuta para pessoas com diferentes deficiências contarem suas próprias histórias.
       </p>
     </section>
 
-    <section id="trajetoria">
-      <h2>Liderança e Trajetória</h2>
+    <section id="trajetoria" aria-labelledby="titulo-trajetoria">
+      <h2 id="titulo-trajetoria">Liderança e Trajetória</h2>
       <div class="card-grid">
         <article class="card">
           <p class="card-meta">Liderança · Atual</p>
@@ -391,19 +579,24 @@
       </div>
     </section>
 
-    <section id="manifesto">
-      <h2>Manifesto Autoral</h2>
+    <section id="manifesto" aria-labelledby="titulo-manifesto">
+      <h2 id="titulo-manifesto">Manifesto Autoral</h2>
       <div class="manifesto-box">
         <p class="card-meta">Além da Porta de Entrada</p>
-        <p style="color: var(--text-secondary);">
+        <p class="body-text">
           Um manifesto pessoal por inclusão, acessibilidade e desenvolvimento educacional e profissional de pessoas com deficiência.
         </p>
         <p class="manifesto-quote">
-          &#34;A inclusão não termina quando a pessoa é matriculada ou contratada. Talvez seja justamente aí que ela comece.&#34;
+          "A inclusão não termina quando a pessoa é matriculada ou contratada. Talvez seja justamente aí que ela comece."
         </p>
-        <button class="btn-secondary" id="toggle-manifesto" aria-expanded="false">
-          Ler resumo da tese
-        </button>
+        <div class="cta-row">
+          <button type="button" class="btn-primary" id="open-manifesto" aria-haspopup="dialog" aria-controls="manifesto-modal">
+            Ler manifesto completo
+          </button>
+          <button type="button" class="btn-secondary" id="toggle-manifesto" aria-expanded="false" aria-controls="manifesto-extra">
+            Ler resumo da tese
+          </button>
+        </div>
         <div class="manifesto-extra" id="manifesto-extra">
           <p style="margin-bottom: 0.75rem;">
             O manifesto parte de vivências concretas — desde a alfabetização na escola até o primeiro emprego — para mostrar como a falta de preparo dos ambientes cria barreiras desnecessárias.
@@ -415,48 +608,48 @@
       </div>
     </section>
 
-    <section id="temas">
-      <h2>Temas para Palestras, Rodas de Conversa e Consultoria</h2>
+    <section id="temas" aria-labelledby="titulo-temas">
+      <h2 id="titulo-temas">Temas para Palestras, Rodas de Conversa e Consultoria</h2>
       <div class="topic-item">
-        <button class="topic-trigger" aria-expanded="false">
+        <button type="button" class="topic-trigger" aria-expanded="false" aria-controls="painel-tema-1">
           <span>1. Além da Porta de Entrada: permanência e pertencimento</span>
           <span aria-hidden="true">+</span>
         </button>
-        <div class="topic-panel">
+        <div class="topic-panel" id="painel-tema-1">
           <p>Por que matricular na escola/universidade ou contratar pela lei de cotas é apenas o primeiro passo — e o que instituições precisam transformar no dia a dia para garantir desenvolvimento real.</p>
         </div>
       </div>
 
       <div class="topic-item">
-        <button class="topic-trigger" aria-expanded="false">
+        <button type="button" class="topic-trigger" aria-expanded="false" aria-controls="painel-tema-2">
           <span>2. Deficiência visual, acessibilidade e autonomia</span>
           <span aria-hidden="true">+</span>
         </button>
-        <div class="topic-panel">
+        <div class="topic-panel" id="painel-tema-2">
           <p>Um olhar prático e sem tabus sobre as barreiras enfrentadas por pessoas com baixa visão e cegueira nos estudos e no trabalho, e como a tecnologia e a cultura podem ampliar a autonomia.</p>
         </div>
       </div>
 
       <div class="topic-item">
-        <button class="topic-trigger" aria-expanded="false">
+        <button type="button" class="topic-trigger" aria-expanded="false" aria-controls="painel-tema-3">
           <span>3. Nada Sobre Nós, Sem Nós: escuta ativa contra a inclusão de vitrine</span>
           <span aria-hidden="true">+</span>
         </button>
-        <div class="topic-panel">
+        <div class="topic-panel" id="painel-tema-3">
           <p>Como fugir de ações superficiais e construir processos acessíveis ouvindo quem vive a deficiência na prática, respeitando a pluralidade de experiências.</p>
         </div>
       </div>
     </section>
 
-    <section id="contato">
+    <section id="contato" aria-labelledby="titulo-contato">
       <div class="contact-box">
-        <h2 style="border: none; margin-bottom: 0.5rem;">Vamos conversar?</h2>
-        <p style="color: var(--text-secondary);">
+        <h2 id="titulo-contato" style="border: none; margin-bottom: 0.5rem;">Vamos conversar?</h2>
+        <p class="body-text" style="margin: 0 auto;">
           Aberta a conexões, convites para rodas de conversa, palestras e trocas sobre acessibilidade e inclusão.
         </p>
         <div class="contact-links">
           <a href="mailto:nathgaby20@gmail.com" class="btn-primary">nathgaby20@gmail.com</a>
-          <a href="https://www.linkedin.com/in/nathalia-gabrielle-nascimento-de-sousa-310aa6204" target="_blank" rel="noopener" class="btn-secondary">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/nathalia-gabrielle-nascimento-de-sousa-310aa6204" target="_blank" rel="noopener noreferrer" class="btn-secondary">LinkedIn (abre em nova aba)</a>
         </div>
       </div>
     </section>
@@ -466,41 +659,18 @@
     <p>Nathalia · Portfólio Pessoal · Identidade Visual Acessível</p>
   </footer>
 
-  <script>
-    // Accessibility font size controls
-    let scale = 1;
-    const root = document.documentElement;
-    document.getElementById("font-inc").addEventListener("click", () => {
-      scale = Math.min(1.3, +(scale + 0.1).toFixed(1));
-      root.style.setProperty("--font-scale", scale);
-    });
-    document.getElementById("font-dec").addEventListener("click", () => {
-      scale = Math.max(0.9, +(scale - 0.1).toFixed(1));
-      root.style.setProperty("--font-scale", scale);
-    });
-    document.getElementById("font-reset").addEventListener("click", () => {
-      scale = 1;
-      root.style.setProperty("--font-scale", scale);
-    });
+  <!-- Modal acessível do Manifesto Completo -->
+  <div class="modal-backdrop" id="manifesto-modal" role="dialog" aria-modal="true" aria-labelledby="modal-manifesto-titulo" aria-hidden="true">
+    <div class="modal-dialog" tabindex="-1">
+      <div class="modal-header">
+        <div>
+          <p class="card-meta">Manifesto Pessoal</p>
+          <h2 class="modal-title" id="modal-manifesto-titulo" style="border: none; margin: 0; padding: 0;">Além da Porta de Entrada</h2>
+          <p class="modal-subtitle">Um manifesto pessoal por inclusão, acessibilidade e desenvolvimento educacional e profissional de pessoas com deficiência</p>
+        </div>
+        <button type="button" class="modal-close" id="close-manifesto" aria-label="Fechar manifesto completo">Fechar ✕</button>
+      </div>
 
-    // Manifesto toggle
-    const toggleBtn = document.getElementById("toggle-manifesto");
-    const extra = document.getElementById("manifesto-extra");
-    toggleBtn.addEventListener("click", () => {
-      const isOpen = extra.classList.toggle("open");
-      toggleBtn.setAttribute("aria-expanded", String(isOpen));
-      toggleBtn.textContent = isOpen ? "Ocultar resumo" : "Ler resumo da tese";
-    });
-
-    // Accordion for topics
-    document.querySelectorAll(".topic-trigger").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const panel = btn.nextElementSibling;
-        const isOpen = panel.classList.toggle("open");
-        btn.setAttribute("aria-expanded", String(isOpen));
-        btn.querySelector("span[aria-hidden]").textContent = isOpen ? "−" : "+";
-      });
-    });
-  </script>
-</body>
-</html>
+      <article class="manifesto-article">
+        <h3>1. A origem</h3>
+        <p>Minha vontade de trabalhar com inclusão educacional e profissional de pessoas com deficiência não nasceu de uma t
