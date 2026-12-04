@@ -286,6 +286,138 @@
       font-size: 0.98rem;
     }
 
+    /* Projetos e Inovação em RH */
+    .project-feature {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .project-badge {
+      display: inline-block;
+      background-color: rgba(192, 132, 252, 0.16);
+      color: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .project-title {
+      font-size: 1.35rem;
+      color: var(--text-primary);
+      margin-bottom: 0.65rem;
+    }
+
+    .project-list {
+      list-style: none;
+      margin: 1rem 0 1.25rem;
+      display: grid;
+      gap: 0.6rem;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .project-list li {
+      padding-left: 1.35rem;
+      position: relative;
+    }
+
+    .project-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .tag {
+      background-color: var(--bg-main);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .project-details {
+      margin-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.15rem;
+    }
+
+    .project-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--accent-soft);
+      font-size: 0.96rem;
+      padding: 0.35rem 0;
+    }
+
+    .project-details summary:hover {
+      color: var(--accent);
+    }
+
+    .project-details-body {
+      margin-top: 0.85rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 68ch;
+    }
+
+    .project-details-body p + p {
+      margin-top: 0.75rem;
+    }
+
+    /* Espaço preparado para vídeo de demonstração */
+    .video-slot {
+      margin-top: 1.25rem;
+      background-color: var(--bg-main);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .video-embed {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      margin-top: 0.75rem;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .video-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
     /* Manifesto Highlight */
     .manifesto-box {
       background-color: var(--bg-surface);
@@ -503,6 +635,7 @@
 
     @media (max-width: 600px) {
       .manifesto-box,
+      .project-feature,
       .modal-dialog {
         padding: 1.35rem;
       }
@@ -520,6 +653,7 @@
         <ul class="nav-links">
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#trajetoria">Trajetória</a></li>
+          <li><a href="#projetos">Projetos</a></li>
           <li><a href="#manifesto">Manifesto</a></li>
           <li><a href="#temas">Palestras</a></li>
           <li><a href="#contato">Contato</a></li>
@@ -541,7 +675,8 @@
         Sou Nathalia, estudante de Psicologia na UFRJ, pessoa com baixa visão, presidente da Insight Consultoria e Embaixadora Estudantil Google 2026. Construo espaços de diálogo sobre acessibilidade, permanência e autonomia em escolas, universidades e empresas.
       </p>
       <div class="cta-row">
-        <a href="#manifesto" class="btn-primary">Conhecer o Manifesto</a>
+        <a href="#projetos" class="btn-primary">Ver Projetos</a>
+        <a href="#manifesto" class="btn-secondary">Conhecer o Manifesto</a>
         <a href="#contato" class="btn-secondary">Entrar em Contato</a>
       </div>
     </section>
@@ -566,6 +701,12 @@
         </article>
 
         <article class="card">
+          <p class="card-meta">Recrutamento &amp; Inclusão · Atual</p>
+          <h3>Processo Diferenciado — CIEE Rio</h3>
+          <p>Atuação em Recrutamento e Seleção com foco em inclusão de pessoas com deficiência, triagem de documentação e melhoria de processos.</p>
+        </article>
+
+        <article class="card">
           <p class="card-meta">Comunidade &amp; Tecnologia · 2026</p>
           <h3>Embaixadora Estudantil Google</h3>
           <p>Participação ativa na comunidade universitária do Google, com foco em inovação, eventos, networking e uso prático de tecnologia e IA.</p>
@@ -575,6 +716,61 @@
           <p class="card-meta">Eventos · Abril e Agosto de 2026</p>
           <h3>Conferência de Carreira Na Prática</h3>
           <p>Participação nas duas edições de 2026, com foco em desenvolvimento profissional, estágios, programas trainee e mercado de trabalho.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projetos" aria-labelledby="titulo-projetos">
+      <h2 id="titulo-projetos">Projetos e Inovação em RH</h2>
+
+      <article class="project-feature">
+        <div class="project-header">
+          <p class="card-meta" style="margin-bottom: 0;">Protótipo Web com IA Generativa · 2026</p>
+          <span class="project-badge">Apoio à Decisão Humana · LGPD</span>
+        </div>
+        <h3 class="project-title">TriagemPcD AI — Copiloto de Pré-Análise de Laudos Médicos</h3>
+        <p class="body-text">
+          Aplicação web desenvolvida a partir de demandas reais da rotina de Recrutamento e Seleção para apoiar a conferência inicial de laudos médicos e documentos de candidatos PcD — mantendo a palavra final sempre com a equipe técnica.
+        </p>
+
+        <ul class="project-list">
+          <li><strong>Leitura multiformato e multipáginas:</strong> analisa laudos caracterizadores padrão, atestados livres, receituários manuscritos e PDFs com várias páginas, identificando o documento mais recente.</li>
+          <li><strong>Triagem visual e checklist objetivo:</strong> classifica cada documento em <em>Pré-aprovado</em>, <em>Revisão Humana</em> ou <em>Pendência</em> com verificação de CID, validação médica (CRM/assinatura), exames complementares e validade contextual.</li>
+          <li><strong>Agilidade operacional:</strong> gera rascunhos claros de devolutiva para candidatos e exporta relatórios estruturados em planilha CSV.</li>
+          <li><strong>Privacidade e acessibilidade:</strong> inclui modo LGPD (mascaramento de nome, CPF e nome do arquivo em tela), chave de API armazenada localmente no navegador, ajuste de tamanho de fonte e alto contraste.</li>
+        </ul>
+
+        <div class="tag-row" aria-label="Competências e tecnologias aplicadas">
+          <span class="tag">Recrutamento &amp; Seleção (PcD)</span>
+          <span class="tag">IA Generativa (Gemini API)</span>
+          <span class="tag">LGPD &amp; Governança</span>
+          <span class="tag">Acessibilidade Digital</span>
+          <span class="tag">GitHub Pages</span>
+        </div>
+
+        <details class="project-details">
+          <summary>Ver bastidores do projeto e espaço para demonstração</summary>
+          <div class="project-details-body">
+            <p>
+              Na rotina de triagem inclusiva, candidatos enviam documentos em formatos muito diferentes — desde formulários padronizados até fotos de receituários ou arquivos PDF com vários exames misturados. O protótipo nasceu para reduzir o tempo gasto na conferência mecânica de itens básicos sem transformar a IA em uma barreira rígida: casos limítrofes ou deficiências adquiridas sem rótulo explícito são direcionados com clareza para análise humana.
+            </p>
+            <div class="video-slot">
+              <strong>Demonstração em vídeo (em breve):</strong> assim que o vídeo de demonstração com dados fictícios estiver gravado, ele será incorporado aqui diretamente via YouTube (Não listado) ou Google Drive.
+              <!-- Quando tiver o link de incorporação do YouTube, basta descomentar o bloco abaixo e trocar SEU_ID_DO_VIDEO:
+              <div class="video-embed">
+                <iframe src="https://www.youtube.com/embed/SEU_ID_DO_VIDEO" title="Demonstração do TriagemPcD AI" allowfullscreen loading="lazy"></iframe>
+              </div>
+              -->
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <div class="card-grid">
+        <article class="card">
+          <p class="card-meta">Identidade &amp; Acessibilidade · 2026</p>
+          <h3>Portfólio Digital Acessível</h3>
+          <p>Desenvolvimento autoral focado em leitura confortável para baixa visão, contraste elevado, navegação por teclado, ajuste dinâmico de fonte e estrutura semântica.</p>
         </article>
       </div>
     </section>
