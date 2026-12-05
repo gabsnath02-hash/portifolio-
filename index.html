@@ -286,13 +286,13 @@
       font-size: 0.98rem;
     }
 
-    /* Projetos e Inovação em RH */
+    /* Projetos, Acessibilidade e Inovação em RH */
     .project-feature {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 1.75rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
     }
 
     .project-header {
@@ -387,6 +387,50 @@
 
     .project-details-body p + p {
       margin-top: 0.75rem;
+    }
+
+    /* Linha do tempo / Registro de Versões */
+    .changelog-list {
+      list-style: none;
+      margin-top: 1rem;
+      border-left: 2px solid var(--accent);
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .changelog-item {
+      position: relative;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.15rem;
+    }
+
+    .changelog-item::before {
+      content: "";
+      position: absolute;
+      left: -1.6rem;
+      top: 1.15rem;
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 999px;
+      background-color: var(--accent);
+    }
+
+    .changelog-version {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+    }
+
+    .changelog-item p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin: 0;
     }
 
     /* Espaço preparado para vídeo de demonstração */
@@ -721,8 +765,9 @@
     </section>
 
     <section id="projetos" aria-labelledby="titulo-projetos">
-      <h2 id="titulo-projetos">Projetos e Inovação em RH</h2>
+      <h2 id="titulo-projetos">Projetos, Acessibilidade e Inovação</h2>
 
+      <!-- Projeto 1: TriagemPcD AI -->
       <article class="project-feature">
         <div class="project-header">
           <p class="card-meta" style="margin-bottom: 0;">Protótipo Web com IA Generativa · 2026</p>
@@ -734,13 +779,12 @@
         </p>
 
         <ul class="project-list">
-          <li><strong>Leitura multiformato e multipáginas:</strong> analisa laudos caracterizadores padrão, atestados livres, receituários manuscritos e PDFs com várias páginas, identificando o documento mais recente.</li>
-          <li><strong>Triagem visual e checklist objetivo:</strong> classifica cada documento em <em>Pré-aprovado</em>, <em>Revisão Humana</em> ou <em>Pendência</em> com verificação de CID, validação médica (CRM/assinatura), exames complementares e validade contextual.</li>
-          <li><strong>Agilidade operacional:</strong> gera rascunhos claros de devolutiva para candidatos e exporta relatórios estruturados em planilha CSV.</li>
-          <li><strong>Privacidade e acessibilidade:</strong> inclui modo LGPD (mascaramento de nome, CPF e nome do arquivo em tela), chave de API armazenada localmente no navegador, ajuste de tamanho de fonte e alto contraste.</li>
+          <li><strong>Problema e solução:</strong> reduz o tempo gasto na conferência inicial de documentos variados (formulário caracterizador padrão, laudo livre, manuscrito e PDFs multipáginas) sem transformar a IA em barreira rígida de exclusão.</li>
+          <li><strong>Triagem rápida e objetiva:</strong> classifica cada documento em <em>Pré-aprovado</em>, <em>Revisão Humana</em> ou <em>Pendência</em> com resumo em 1 frase, etiquetas de atenção, rascunho de devolutiva e exportação em planilha CSV.</li>
+          <li><strong>Privacidade e acessibilidade:</strong> modo LGPD (mascaramento de nome, CPF e nome do arquivo), chave de API salva localmente no navegador (nunca exposta no repositório público), ajuste de fonte e alto contraste.</li>
         </ul>
 
-        <div class="tag-row" aria-label="Competências e tecnologias aplicadas">
+        <div class="tag-row" aria-label="Competências e tecnologias aplicadas no TriagemPcD AI">
           <span class="tag">Recrutamento &amp; Seleção (PcD)</span>
           <span class="tag">IA Generativa (Gemini API)</span>
           <span class="tag">LGPD &amp; Governança</span>
@@ -748,14 +792,37 @@
           <span class="tag">GitHub Pages</span>
         </div>
 
-        <details class="project-details">
-          <summary>Ver bastidores do projeto e espaço para demonstração</summary>
+        <details class="project-details" open>
+          <summary>Registro de versões e evolução do protótipo (v1 a v7)</summary>
           <div class="project-details-body">
             <p>
-              Na rotina de triagem inclusiva, candidatos enviam documentos em formatos muito diferentes — desde formulários padronizados até fotos de receituários ou arquivos PDF com vários exames misturados. O protótipo nasceu para reduzir o tempo gasto na conferência mecânica de itens básicos sem transformar a IA em uma barreira rígida: casos limítrofes ou deficiências adquiridas sem rótulo explícito são direcionados com clareza para análise humana.
+              O desenvolvimento foi guiado por testes práticos e refinamentos contínuos de usabilidade, estabilidade e ética na triagem:
             </p>
+            <ol class="changelog-list">
+              <li class="changelog-item">
+                <p class="changelog-version">v1 — Estrutura inicial e semáforo de triagem</p>
+                <p>Criação da interface com upload em lote, semáforo de status, checklist de 7 critérios, exportação CSV, modo demonstração e armazenamento local da chave de API no navegador.</p>
+              </li>
+              <li class="changelog-item">
+                <p class="changelog-version">v2 &amp; v3 — Estabilidade, timeout e modelos reserva</p>
+                <p>Inclusão de trava de 30 segundos, botão de cancelar processamento, configuração de consistência (<em>temperature: 0</em>), priorização de modelos <em>Flash-Lite</em> e troca automática entre servidores em picos de demanda.</p>
+              </li>
+              <li class="changelog-item">
+                <p class="changelog-version">v4 — Validação com PDF multipáginas</p>
+                <p>Teste e formalização da leitura completa de arquivos com várias páginas para identificar o laudo mais recente e justificar sua validade.</p>
+              </li>
+              <li class="changelog-item">
+                <p class="changelog-version">v5 &amp; v6 — Acessibilidade, LGPD ampliada e triagem rápida</p>
+                <p>Adição de sorteio variado de casos fictícios, barra de acessibilidade (zoom e alto contraste), critério de permanência não excludente (respeitando deficiências adquiridas), mascaramento do nome do arquivo no modo LGPD e respostas ultraobjetivas.</p>
+              </li>
+              <li class="changelog-item">
+                <p class="changelog-version">v7 — Refinamento de contraste dos controles</p>
+                <p>Ajuste fino na legibilidade de todos os botões e filtros no modo Alto Contraste.</p>
+              </li>
+            </ol>
+
             <div class="video-slot">
-              <strong>Demonstração em vídeo (em breve):</strong> assim que o vídeo de demonstração com dados fictícios estiver gravado, ele será incorporado aqui diretamente via YouTube (Não listado) ou Google Drive.
+              <strong>Demonstração em vídeo (em breve):</strong> espaço reservado para incorporar demonstração gravada com dados fictícios via YouTube (Não listado) ou Google Drive.
               <!-- Quando tiver o link de incorporação do YouTube, basta descomentar o bloco abaixo e trocar SEU_ID_DO_VIDEO:
               <div class="video-embed">
                 <iframe src="https://www.youtube.com/embed/SEU_ID_DO_VIDEO" title="Demonstração do TriagemPcD AI" allowfullscreen loading="lazy"></iframe>
@@ -766,6 +833,37 @@
         </details>
       </article>
 
+      <!-- Projeto 2: Leitor Foco Voz -->
+      <article class="project-feature">
+        <div class="project-header">
+          <p class="card-meta" style="margin-bottom: 0;">Ferramenta Web de Acessibilidade · 2026</p>
+          <span class="project-badge">Em aprimoramento contínuo</span>
+        </div>
+        <h3 class="project-title">Leitor Foco Voz — Leitura Limpa e Redução de Sobrecarga Cognitiva</h3>
+        <p class="body-text">
+          Página autoral criada para permitir que pessoas com deficiência visual — especialmente com baixa visão — colem textos longos ou enviem arquivos extensos para remover poluição visual, organizar a leitura e reduzir a fadiga visual e cognitiva.
+        </p>
+
+        <ul class="project-list">
+          <li><strong>Problema e solução:</strong> páginas carregadas e documentos densos dificultam o foco e cansam a leitura; a ferramenta limpa e estrutura o conteúdo para uma leitura mais confortável e acessível.</li>
+          <li><strong>Meu papel:</strong> idealização a partir da vivência pessoal com baixa visão, prototipagem web com apoio de IA e testes iterativos de usabilidade com diferentes formatos de texto e leitores de tela.</li>
+        </ul>
+
+        <div class="tag-row" aria-label="Competências e tecnologias aplicadas no Leitor Foco Voz">
+          <span class="tag">Baixa Visão &amp; Acessibilidade</span>
+          <span class="tag">Redução de Sobrecarga Cognitiva</span>
+          <span class="tag">Leitura &amp; Voz</span>
+          <span class="tag">GitHub Pages</span>
+        </div>
+
+        <div class="cta-row">
+          <a href="https://gabsnath02-hash.github.io/leitor-foco-voz/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Abrir Leitor Foco Voz (nova aba)
+          </a>
+        </div>
+      </article>
+
+      <!-- Projeto 3: Portfólio Digital Acessível -->
       <div class="card-grid">
         <article class="card">
           <p class="card-meta">Identidade &amp; Acessibilidade · 2026</p>
